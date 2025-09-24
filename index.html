@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>#ΗΓηΜιλάει — Μάθημα</title>
+<style>
+:root{--bg:#fff;--fg:#0b1320;--muted:#4d5b6c;--accent:#0ea5e9;--card:#f8fafc;--border:#e5e7eb}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Noto Sans',sans-serif;background:var(--bg);color:var(--fg)}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;background:linear-gradient(180deg,#ffffff,rgba(255,255,255,.85));backdrop-filter:blur(6px);border-bottom:1px solid var(--border);z-index:10}
+.controls{display:flex;gap:8px;align-items:center}
+button{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.section{padding:20px 0}
+.instr{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{border:1px solid var(--border);border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.note{color:var(--muted);font-size:.9rem}
+.story-slide{display:none;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.story-slide.active{display:grid;grid-template-columns:1.2fr .8fr}
+.story-img img{width:100%;height:100%;object-fit:cover;display:block}
+.story-text{background:var(--card);padding:16px;line-height:1.6}
+.story-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.story-nav{display:flex;justify-content:space-between;margin-top:8px}
+.counter{font-size:.9rem;color:var(--muted)}
+@media print{header,.controls{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div><strong>#ΗΓηΜιλάει</strong></div>
+    <div class="controls">
+      <button onclick="show('home')">🏠 Home</button>
+      <button onclick="show('posts')">1. Αναρτήσεις</button>
+      <button onclick="show('story');go(0)">2. Ιστορία</button>
+      <button onclick="show('workshop')">3. Εργαστήρι</button>
+    </div>
+  </div>
+</header>
+
+<!-- Αφόρμηση (Video button + ερωτήσεις) -->
+<section id="home" class="section">
+  <div class="container">
+    <div class="instr"><strong>Οδηγίες:</strong> Παρακολουθούμε το βίντεο.</div>
+    <h2>Αφόρμηση — Βίντεο</h2>
+    <button onclick="window.open('https://youtu.be/sWpVoQk924k?feature=shared','_blank')">🎬 Δες το Βίντεο</button>
+    <h3>Ερωτήσεις για Συζήτηση</h3>
+    <ol>
+      <li>Τι εικόνες ή σκέψεις σας έφερε στο μυαλό το βίντεο;</li>
+      <li>Ποιες λέξεις-κλειδιά ξεχωρίζετε;</li>
+      <li>Πώς συνδέονται με τη φύση και τον άνθρωπο;</li>
+    </ol>
+    <div style="margin-top:12px">
+      <button onclick="show('posts')">Μετάβαση στις Αναρτήσεις</button>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser: εικόνες 1–9 (δεν ξεκινά η ιστορία με κλικ) -->
+<section id="posts" class="section" style="display:none">
+  <div class="container">
+    <div class="instr"><strong>Οδηγίες:</strong> Παρατηρούμε τις εικόνες. Αν αυτό ήταν το προφίλ κάποιου στο Instagram, τι ιστορία θα αφηγούνταν; Ποια νομίζετε ότι είναι τα συναισθήματά του; Τι προσπαθεί να μας πει;</div>
+    <h2>Αναρτήσεις (1–9)</h2>
+    <div class="grid">
+      <div class="card"><img src="1.png" alt="1"></div>
+      <div class="card"><img src="2.png" alt="2"></div>
+      <div class="card"><img src="3.png" alt="3"></div>
+      <div class="card"><img src="4.png" alt="4"></div>
+      <div class="card"><img src="5.png" alt="5"></div>
+      <div class="card"><img src="6.png" alt="6"></div>
+      <div class="card"><img src="7.png" alt="7"></div>
+      <div class="card"><img src="8.png" alt="8"></div>
+      <div class="card"><img src="9.png" alt="9"></div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button onclick="show('story');go(0)">▶ Έναρξη Ιστορίας</button>
+    </div>
+  </div>
+</section>
+
+<!-- Ιστορία: πλήρες κείμενο σε 8 διαφάνειες, εικόνες 10–17 -->
+<section id="story" class="section" style="display:none">
+  <div class="container">
+    <div class="instr"><strong>Οδηγίες:</strong> Διαβάζουμε την ιστορία.</div>
+    <h2>Ιστορία</h2>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 1 — 10.png -->
+    <div class="story-slide active">
+      <div class="story-img"><img src="10.png" alt="10"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter" id="counter">1 / 8</span>
+        </div>
+        <p>Ο μεγάλος αρχηγός στην Ουάσιγκτον μηνάει πως θέλει να αγοράσει τη γη μας. O μεγάλος αρχηγός μηνάει ακόμα λόγια φιλικά και καλοθέλητα. Καλοσύνη του, γιατί ξέρομε πως αυτός λίγο τη χρειάζεται αντίστοιχα τη φιλία μας. Την προσφορά του θα τη μελετήσομε, γιατί ξέρομε πως, αν δεν το πράξομε, μπορεί ο λευκός να προφτάσει με τα όπλα και να πάρει τη γη μας.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 2 — 11.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="11.png" alt="11"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">2 / 8</span>
+        </div>
+        <p>Πώς μπορείτε να αγοράζετε ή να πουλάτε τον ουρανό - τη ζέστα της γης; Για μας μοιάζει παράξενο. Η δροσιά του αγέρα ή το άφρισμα του νερού ωστόσο δε μας ανήκουν. Πώς μπορείτε να τα αγοράσετε από μας; Κάθε μέρος της γης αυτής είναι ιερό για το λαό μου. Κάθε αστραφτερή πευκοβελόνα, κάθε αμμούδα στις ακρογιαλιές, κάθε θολούρα στο σκοτεινό δάσος, κάθε ξέφωτο και κάθε ζουζούνι που ζουζουνίζει είναι, στη μνήμη και στην πείρα του λαού μου, ιερό.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 3 — 12.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="12.png" alt="12"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">3 / 8</span>
+        </div>
+        <p>Ξέρομε πως ο λευκός δεν καταλαβαίνει τους τρόπους μας. Τα μέρη της γης, το ένα με το άλλο, δεν κάνουν γι' αυτόν διαφορά, γιατί είναι ένας ξένος που φτάνει τη νύχτα και παίρνει από τη γη όλα όσα τού χρειάζονται. Η γη δεν είναι αδερφός του, αλλά εχθρός που πρέπει να τον καταχτήσει, και αφού τον καταχτήσει, πηγαίνει παρακάτω.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 4 — 13.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="13.png" alt="13"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">4 / 8</span>
+        </div>
+        <p>Με το ταμάχι που έχει θα καταπιεί τη γη και θα αφήσει πίσω του μια έρημο. Η όψη που παρουσιάζουν οι πολιτείες σας, κάνει κακό στα μάτια του ερυθρόδερμου. Όμως αυτό μπορεί και να συμβαίνει επειδή ο ερυθρόδερμος είναι άγριος και δεν καταλαβαίνει.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 5 — 14.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="14.png" alt="14"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">5 / 8</span>
+        </div>
+        <p>Αν αποφασίσω και δεχτώ, θα βάλω έναν όρο. Τα ζώα της γης αυτής ο λευκός θα πρέπει να τα μεταχειριστεί σαν αδέρφια του. Τι είναι ο άνθρωπος δίχως τα ζώα; Αν όλα τα ζώα φύγουν από τη μέση, ο άνθρωπος θα πεθάνει από μεγάλη εσωτερική μοναξιά, γιατί όσα συμβαίνουν στα ζώα, τα ίδια συμβαίνουν στον άνθρωπο.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 6 — 15.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="15.png" alt="15"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">6 / 8</span>
+        </div>
+        <p>Ένα ξέρομε, που μπορεί μια μέρα ο λευκός να το ανακαλύψει: ο Θεός μας είναι ο ίδιος Θεός. Μπορεί να θαρρείτε πως Εκείνος είναι δικός σας, όπως ζητάτε να γίνει δική σας η γη μας. Αλλά δεν το δυνόσαστε.* Εκείνος είναι Θεός των ανθρώπων. Και το έλεός Του μοιρασμένο απαράλλαχτα σε ερυθρόδερμους και λευκούς. Αυτή η γη Του είναι ακριβή. Όποιος τη βλάφτει, καταφρονάει το Δημιουργό της. Θα περάσουν οι λευκοί - και μπορεί μάλιστα γρηγορότερα από άλλες φυλές. Όταν μαγαρίζεις* συνέχεια το στρώμα σου, κάποια νύχτα θα πλαντάξεις από τις μαγαρισιές σου. Όταν όλα τα βουβάλια σφαχτούν, όταν όλα τα άγρια αλόγατα μερέψουν, όταν την ιερή γωνιά του δάσους τη γιομίσει το ανθρώπινο χνότο και το θέαμα των φουντωμένων λόφων το κηλιδώσουν τα σύρματα του τηλέγραφου με το βουητό τους, τότες πού να βρεις το ρουμάνι;* Πού να βρεις τον αϊτό; Και τι σημαίνει να πεις έχε γεια στο φαρί* σου και στο κυνήγι; Σημαίνει το τέλος της ζωής και την αρχή του θανάτου.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 7 — 16.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="16.png" alt="16"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">7 / 8</span>
+        </div>
+        <p>Πουθενά δε βρίσκεται μια ήσυχη γωνιά μέσα στις πολιτείες του λευκού. Πουθενά δε βρίσκεται μια γωνιά να σταθείς να ακούσεις τα φύλλα στα δέντρα την άνοιξη ή το ψιθύρισμα που κάνουν τα ζουζούνια πεταρίζοντας. Όμως μπορεί, επειδή, καταπώς είπα, είμαι άγριος και δεν καταλαβαίνω - μπορεί μονάχα για το λόγο αυτόν ο σαματάς να ταράζει τα αυτιά μου. Μα τι μένει από τη ζωή, όταν ένας άνθρωπος δεν μπορεί να αφουγκραστεί τη γλυκιά φωνή που βγάνει το νυχτοπούλι ή τα συνακούσματα των βατράχων ολόγυρα σε ένα βάλτο μέσα στη νυχτιά; Ο ερυθρόδερμος προτιμάει το απαλόηχο αγέρι λαγαρισμένο από την καταμεσήμερη βροχή ή μοσχοβολημένο με το πεύκο. Του ερυθρόδερμου του είναι ακριβός ο αγέρας, γιατί όλα τα πάντα μοιράζονται την ίδια πνοή - τα ζώα, τα δέντρα, οι άνθρωποι. Ο λευκός δε φαίνεται να δίνει προσοχή στον αγέρα που ανασαίνει. Σαν ένας που χαροπολεμάει για μέρες πολλές, δεν οσμίζεται τίποτα.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="next()">Επόμενο →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ΔΙΑΦΑΝΕΙΑ 8 — 17.png -->
+    <div class="story-slide">
+      <div class="story-img"><img src="17.png" alt="17"></div>
+      <div class="story-text">
+        <div class="story-top">
+          <button onclick="show('posts')">🏠 Home</button>
+          <span class="counter">8 / 8</span>
+        </div>
+        <p>Αν ξέραμε, μπορεί να καταλαβαίναμε - αν ξέραμε τα όνειρα του λευκού, τις ελπίδες που περιγράφει στα παιδιά του τις μακριές χειμωνιάτικες νύχτες, τα οράματα που ανάφτει στο μυαλό τους, ώστε ανάλογα να δέονται για την αυριανή. Αλλά εμείς είμαστε άγριοι. Μας είναι κρυφά τα όνειρα του λευκού. Και επειδή μας είναι κρυφά, θα εξακολουθήσομε το δρόμο μας. Αν τα συμφωνήσομε μαζί, θα το πράξομε, για να σιγουρέψομε τις προστατευόμενες περιοχές που μας τάξατε. Εκεί θα ζήσομε, μπορεί, τις μετρημένες μέρες μας καταπώς το θελήσομε. Όταν ο στερνός ερυθρόδερμος λείψει από τη γη, και από τη μνήμη δεν απομείνει παρά ο ίσκιος από ένα σύννεφο που ταξιδεύει στον κάμπο, οι ακρογιαλιές αυτές και τα δάση θα φυλάγουν ακόμα τα πνεύματα του λαού μου - τι* αυτή τη γη την αγαπούν, όπως το βρέφος αγαπάει το χτύπο της μητρικής καρδιάς. Αν σας την πουλήσομε τη γη μας, αγαπήστε την, καθώς την αγαπήσαμε εμείς, φροντίστε την, καθώς τη φροντίσαμε εμείς, κρατήστε ζωντανή στο λογισμό σας τη μνήμη της γης, όπως βρίσκεται τη στιγμή που την παίρνετε, και με όλη σας τη δύναμη, με όλη την τρανή μπόρεσή σας, με όλη την καρδιά σας, διατηρήστε τη για τα τέκνα σας, και αγαπήστε την, καθώς ο Θεός αγαπάει όλους μας. Ένα ξέρομε - ο Θεός σας είναι ο ίδιος Θεός. Η γη Του είναι ακριβή. Ακόμα και ο λευκός δε γίνεται να απαλλαχτεί από την κοινή μοίρα.</p>
+        <div class="story-nav">
+          <button onclick="prev()">← Προηγούμενο</button>
+          <button onclick="show('posts')">Τέλος — Επιστροφή στις Αναρτήσεις</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Εργαστήρι (σκελετός, προαιρετικά συμπληρώνεις) -->
+<section id="workshop" class="section" style="display:none">
+  <div class="container">
+    <div class="instr"><strong>Οδηγίες:</strong> Η τάξη σε 5 ομάδες. Κάθε ομάδα αναλαμβάνει να δημιουργήσει ένα ολοκληρωμένο Instagram post για ένα συγκεκριμένο απόσπασμα-κλειδί του κειμένου. Κάθε ομάδα παίρνει post-it σε διάφορα χρώματα. Κάθε ομάδα πηγαίνει στον πίνακα-Instagram και στήνει το post της.</div>
+    <h2>Εργαστήρι — Δημιούργησε Post</h2>
+    <!-- Προσθέστε εδώ thumbnails/φόρμες/συλλογή αν χρειάζεται -->
+  </div>
+</section>
+
+<script>
+const sections=['home','posts','story','workshop'];
+function show(id){sections.forEach(s=>{const el=document.getElementById(s); if(el) el.style.display=(s===id?'block':'none');});}
+let slide=0;
+function updateCounter(){
+  const cnt=document.querySelector('.story-slide.active .counter');
+  if(!cnt) return;
+  const total=document.querySelectorAll('.story-slide').length;
+  cnt.textContent=(slide+1)+' / '+total;
+}
+function go(n){
+  const slides=document.querySelectorAll('.story-slide');
+  slide=Math.max(0,Math.min(n,slides.length-1));
+  slides.forEach((el,i)=>el.classList.toggle('active',i===slide));
+  updateCounter();
+}
+function next(){ go(slide+1); }
+function prev(){ go(slide-1); }
+show('home');
+</script>
+</body>
+</html>
